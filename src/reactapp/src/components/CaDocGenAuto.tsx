@@ -1,16 +1,14 @@
 import * as React from "react";
-import { useState, useEffect } from 'react';
 import {
     makeStyles,
     tokens,
 } from "@fluentui/react-components";
 
-import { Providers, ProviderState } from "@microsoft/mgt";
-import { Login } from '@microsoft/mgt-react';
+import { useIsAuthenticated } from "@azure/msal-react";
+import { Login } from "./Login";
 import { CaDocGenButton } from '../components/CaDocGenButton';
-import { Alert } from "@fluentui/react-components/unstable";
 import { OptionsRegular, } from "@fluentui/react-icons";
-import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, Checkbox, useId, Combobox, Option, ComboboxProps, shorthands, typographyStyles } from "@fluentui/react-components";
+import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, Checkbox, useId, Combobox, Option, ComboboxProps, shorthands, typographyStyles, MessageBar, MessageBarBody } from "@fluentui/react-components";
 
 const useStyles = makeStyles({
     base: {
@@ -43,29 +41,9 @@ const useStyles = makeStyles({
     
 });
 
-function useIsSignedIn(): [boolean] {
-    const [isSignedIn, setIsSignedIn] = useState(false);
-
-    useEffect(() => {
-        const updateState = () => {
-            const provider = Providers.globalProvider;
-            setIsSignedIn(provider && provider.state === ProviderState.SignedIn);
-        };
-
-        Providers.onProviderUpdated(updateState);
-        updateState();
-
-        return () => {
-            Providers.removeProviderUpdatedListener(updateState);
-        }
-    }, []);
-
-    return [isSignedIn];
-}
-
 export const CaDocGenAuto = (props: Partial<ComboboxProps>) => {
     const styles = useStyles();
-    const [isSignedIn] = useIsSignedIn();
+    const isSignedIn = useIsAuthenticated();
 
     const comboId = useId("combo-multi");
     const selectedListId = `${comboId}-selection`;
@@ -115,12 +93,14 @@ export const CaDocGenAuto = (props: Partial<ComboboxProps>) => {
 
                 {!isSignedIn &&
                     <div>
-                        <Alert intent="info" >
+                        <MessageBar intent="info" layout="multiline">
+                            <MessageBarBody>
                             <p>Please sign in to generate documentation.</p>
                             <p>
                                 <Login />
                             </p>
-                        </Alert>
+                            </MessageBarBody>
+                        </MessageBar>
                     </div>
                 }
             </div>

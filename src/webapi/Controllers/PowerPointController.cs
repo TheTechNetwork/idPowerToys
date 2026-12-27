@@ -32,7 +32,7 @@ public class PowerPointController : ControllerBase
             Response.Clear();
             //Generate and stream doc
             Response.ContentType = "application/octet-stream";
-            Response.Headers.Add("Content-Disposition", "attachment; filename=\"Conditional Access Policies.pptx\"");
+            Response.Headers.Append("Content-Disposition", "attachment; filename=\"Conditional Access Policies.pptx\"");
 
             var gen = new DocumentGenerator();
             var stream = new MemoryStream();

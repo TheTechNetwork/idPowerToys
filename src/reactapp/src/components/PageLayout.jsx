@@ -1,7 +1,7 @@
 import React from "react";
 import { NavBar } from "./NavBar"
-import { Login } from '@microsoft/mgt-react';
-import { Link, Outlet } from "react-router-dom";
+import { Login } from './Login';
+import { Link, Outlet } from "react-router";
 import { SocialIcon } from 'react-social-icons';
 import { envConfig } from "../authConfig"
 

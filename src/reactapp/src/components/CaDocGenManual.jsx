@@ -8,6 +8,7 @@ import {
 } from "@fluentui/react-components";
 import {
     CalendarMonthRegular,
+    WindowConsoleRegular,
 } from "@fluentui/react-icons";
 import { useState } from 'react';
 import {
@@ -16,7 +17,6 @@ import {
     AccordionItem,
     AccordionPanel,
 } from "@fluentui/react-components";
-import { VSCTerminalPowershell } from '@icongo/vsc';
 import { CaDocGenButton } from '../components/CaDocGenButton';
 
 const useStyles = makeStyles({
@@ -60,7 +60,7 @@ export const CaDocGenManual = () => {
                         </AccordionPanel>
                     </AccordionItem>
                     <AccordionItem value="2">
-                        <AccordionHeader icon={<VSCTerminalPowershell width={16} />}>
+                        <AccordionHeader icon={<WindowConsoleRegular />}>
                             Graph PowerShell
                         </AccordionHeader>
                         <AccordionPanel>

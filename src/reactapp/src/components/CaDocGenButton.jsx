@@ -1,11 +1,11 @@
 import { makeStyles, tokens, Button } from "@fluentui/react-components";
 import * as React from "react";
 import { CalendarMonthRegular, } from "@fluentui/react-icons";
-import { Providers, ProviderState } from "@microsoft/mgt";
+import { useMsal } from "@azure/msal-react";
 import { useState } from 'react';
-import { Spinner } from "@fluentui/react-components";
-import { Alert } from "@fluentui/react-components/unstable";
+import { MessageBar, MessageBarActions, MessageBarBody, Spinner } from "@fluentui/react-components";
 import { apiConfig } from "../authConfig"
+import { getAccessToken } from "../auth"
 
 const useStyles = makeStyles({
     wrapper: {
@@ -17,6 +17,7 @@ const useStyles = makeStyles({
 
 export const CaDocGenButton = ({ isManual, caPolicyJson, maskOptions, groupSlidesByState}) => {
     const styles = useStyles();
+    const { instance } = useMsal();
     const [showProgress, setShowProgress] = useState(false);
     const [showErrorAlert, setShowErrorAlert] = useState(false);
 
@@ -45,10 +46,16 @@ export const CaDocGenButton = ({ isManual, caPolicyJson, maskOptions, groupSlide
             groupSlidesByState: groupSlidesByState
         };
 
-        let token = "";
-        if (Providers.globalProvider.state === ProviderState.SignedIn) {
-            token = await Providers.globalProvider.getAccessToken({ scopes: ['User.Read'] })
+        let token;
+        try {
+            token = await getAccessToken(instance);
+        } catch {
+            setShowErrorAlert(true);
+            setShowProgress(false);
+            return;
         }
+        // Undefined means the browser is on its way to the sign-in page.
+        if (token === undefined) { return; }
 
         const options = {
             method: 'POST',
@@ -103,9 +110,12 @@ export const CaDocGenButton = ({ isManual, caPolicyJson, maskOptions, groupSlide
             </div>
             {showErrorAlert &&
                 <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "20px" }}>
-                    <Alert intent="error" action="Dismiss" onClick={dismissAlert}>
-                        Sorry something went wrong. Please try again.
-                    </Alert>
+                    <MessageBar intent="error">
+                        <MessageBarBody>Sorry something went wrong. Please try again.</MessageBarBody>
+                        <MessageBarActions>
+                            <Button appearance="transparent" onClick={dismissAlert}>Dismiss</Button>
+                        </MessageBarActions>
+                    </MessageBar>
                 </div>
             }
         </>
