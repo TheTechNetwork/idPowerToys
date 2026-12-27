@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { PageLayout } from "./components/PageLayout";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import NoPage from "./pages/NoPage";

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace webapi.Controllers;
 
 
+[ApiExplorerSettings(IgnoreApi = true)]
 public class ErrorController : Controller
 {
     [Route("/error-development")]

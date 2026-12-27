@@ -3,74 +3,33 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@azure/msal-browser": "^2.33.0",
-    "@azure/msal-common": "^10.0.0",
-    "@azure/msal-react": "^1.5.3",
-    "@fluentui/react-components": "^9.15.6",
-    "@icongo/vsc": "^1.1.2",
-    "@microsoft/mgt": "^2.9.0",
-    "@microsoft/mgt-element": "^2.9.0",
-    "@microsoft/mgt-msal2-provider": "^2.9.0",
-    "@microsoft/mgt-react": "^2.9.0",
-    "@testing-library/jest-dom": "^5.16.5",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
-    "http-proxy-middleware": "^2.0.6",
-    "nth-check": "^2.1.1",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-pdf": "^6.2.2",
-    "react-router-dom": "^6.8.2",
-    "react-scripts": "5.0.1",
-    "react-social-icons": "^5.15.0",
-    "web-vitals": "^2.1.4"
+    "@azure/msal-browser": "^5.32.0",
+    "@azure/msal-react": "^5.9.1",
+    "@fluentui/react-components": "^9.75.3",
+    "@fluentui/react-icons": "^2.0.348",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "react-social-icons": "^6.27.0"
   },
   "scripts": {
-    "start": "set HTTPS=true&&react-scripts start",
-    "build": "CI=false && react-scripts build",
+    "prestart": "node aspnetcore-https && node aspnetcore-react",
+    "start": "vite",
     "prebuild": "node buildscript/build.js",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "prestart": "node aspnetcore-https && node aspnetcore-react"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "devDependencies": {
-    "eslint-config-react-app": "^7.0.1",
-    "jest-editor-support": "^31.0.1"
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@vitejs/plugin-react": "^6.4.0",
+    "jsdom": "^31.3.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
-  "overrides": {
-    "color-convert": "npm:@unabandoned/color-convert@^3.3.0",
-    "detective": "npm:@unabandoned/detective@^5.2.10",
-    "escodegen": "npm:@unabandoned/escodegen@^2.2.1",
-    "events": "npm:@unabandoned/events@^3.3.8",
-    "file-loader": "npm:@unabandoned/file-loader@^7.0.0",
-    "readable-stream": "npm:@unabandoned/readable-stream@^4.9.0",
-    "send": "npm:@unabandoned/send@^2.1.0",
-    "serve-static": "npm:@unabandoned/serve-static@^4.0.0",
-    "string_decoder": "npm:@unabandoned/string_decoder@^1.4.4",
-    "websocket-driver": "^0.8.3",
-    "jest-editor-support": {
-      "@babel/traverse": "^7.29.0"
-    },
-    "debug": "npm:@unabandoned/debug@^5.0.0",
-    "http-errors": "npm:@unabandoned/http-errors@^3.0.0",
-    "mime-types": "npm:@unabandoned/mime-types@^4.0.0"
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

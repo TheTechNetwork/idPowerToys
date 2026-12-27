@@ -4,14 +4,12 @@ import {
     Button,
     Body1,
     tokens,
-} from "@fluentui/react-components";
-import {
     Card,
     CardHeader,
     CardFooter,
     CardPreview,
-} from "@fluentui/react-components/unstable";
-import { useNavigate } from "react-router-dom";
+} from "@fluentui/react-components";
+import { useNavigate } from "react-router";
 
 import {
     SlideLayout24Filled,
