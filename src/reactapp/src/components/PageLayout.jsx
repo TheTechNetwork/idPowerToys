@@ -3,7 +3,6 @@ import { NavBar } from "./NavBar"
 import { Login } from './Login';
 import { Link, Outlet } from "react-router";
 import { SocialIcon } from 'react-social-icons';
-import { envConfig } from "../authConfig"
 
 export const PageLayout = (props) => {
     return (
@@ -12,7 +11,7 @@ export const PageLayout = (props) => {
                 <header>
 
                     <div className="logo" role="presentation" aria-hidden="true" itemProp="logo" itemScope="itemScope">
-                        {envConfig.envName}<img src="/idPowerToysLogo.png" height="46" alt="Icon of woman with a pumped up arm showing a can do attitude."></img>
+                        <img src="/idPowerToysLogo.png" height="46" alt="Icon of woman with a pumped up arm showing a can do attitude."></img>
 
                     </div>
                     <div className="colorgroup"></div>

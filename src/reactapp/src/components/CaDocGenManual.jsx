@@ -43,6 +43,7 @@ export const CaDocGenManual = () => {
         <>
             <div className={styles.base}>
                 <p>Use this option to manually generate the documentation without signing into idPowerApp.</p>
+                <p>The presentation is made in your browser. The policies you paste are not sent anywhere.</p>
                 <p>Documentation generated manually will not include the names of users, apps and other directory objects.</p>
 
                 <Accordion collapsible={true}>

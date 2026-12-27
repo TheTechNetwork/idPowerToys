@@ -5,6 +5,7 @@ import {
 } from "@fluentui/react-components";
 
 import { useIsAuthenticated } from "@azure/msal-react";
+import { canSignIn } from "../auth";
 import { Login } from "./Login";
 import { CaDocGenButton } from '../components/CaDocGenButton';
 import { OptionsRegular, } from "@fluentui/react-icons";
@@ -95,10 +96,15 @@ export const CaDocGenAuto = (props: Partial<ComboboxProps>) => {
                     <div>
                         <MessageBar intent="info" layout="multiline">
                             <MessageBarBody>
-                            <p>Please sign in to generate documentation.</p>
-                            <p>
-                                <Login />
-                            </p>
+                            {canSignIn ?
+                                <>
+                                    <p>Please sign in to generate documentation.</p>
+                                    <p>
+                                        <Login />
+                                    </p>
+                                </> :
+                                <p>Sign-in is not set up for this site yet. Please use manual generation.</p>
+                            }
                             </MessageBarBody>
                         </MessageBar>
                     </div>

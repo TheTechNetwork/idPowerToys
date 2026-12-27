@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "idpowertoys",
+  "compatibility_date": "2026-12-27",
+  // The app runs in the browser, so the Worker is only files and has no code. Requests for files cost nothing.
+  "assets": {
+    "directory": "./build",
+    // Addresses such as /ca are pages inside the app.
+    "not_found_handling": "single-page-application"
+  },
+  // These only have something to record once the Worker gets code.
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true },
+    "issues": { "enabled": true }
+  }
+}
