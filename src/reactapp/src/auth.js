@@ -6,11 +6,14 @@ const loginRequest = {
     prompt: 'select_account',
 };
 
+/** Whether this copy of the app has an app registration to sign in to. */
+export const canSignIn = Boolean(msalConfig.clientId);
+
 export const createMsalInstance = () => new PublicClientApplication({
     auth: {
         clientId: msalConfig.clientId,
-        // Return to the page the app was opened on. These addresses are listed in the app registration.
-        redirectUri: window.location.href.split(/[?#]/)[0],
+        // The only address that the app registration needs. MSAL then goes back to the page the sign-in started on.
+        redirectUri: `${window.location.origin}/`,
     },
     cache: { cacheLocation: 'localStorage' },
 });
@@ -29,7 +32,7 @@ export const getAccessToken = async (instance) => {
     const account = currentAccount(instance);
     if (!account) { return ''; }
 
-    const request = { scopes: ['User.Read'], account };
+    const request = { scopes: loginRequest.scopes, account };
     try {
         const response = await instance.acquireTokenSilent({
             ...request,

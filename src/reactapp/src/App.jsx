@@ -6,7 +6,6 @@ import About from "./pages/About";
 import NoPage from "./pages/NoPage";
 import PageCaDocHome from "./pages/ca/Home"
 import PageMindMapHome from "./pages/mindmap/Home"
-import { envConfig } from "./authConfig"
 
 function App() {
 
@@ -14,7 +13,7 @@ function App() {
     // for dynamic title, put the dynamic values inside the array
     // see: https://reactjs.org/docs/hooks-effect.html#tip-optimizing-performance-by-skipping-effects
     useEffect(() => {
-        document.title = 'idPowerApp ' + envConfig.envName;
+        document.title = 'idPowerApp';
     }, []);
 
     return (

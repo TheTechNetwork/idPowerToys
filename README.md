@@ -18,13 +18,13 @@ This project welcomes contributions and suggestions.
 
 ## Credits
 
-* [Syncfusion](https://www.syncfusion.com/) - The Conditional Access documenter will not be possible without the amazing library provided by Syncfusion.
-* [Microsoft Graph Toolkit](https://learn.microsoft.com/en-us/graph/toolkit/overview/) - The components made it super easy to provide a seamless sign in experience for users.
 * [Amazing Icon Downloader](https://github.com/mattl-msft/Amazing-Icon-Downloader) - An amazing tool to find the icons used in the slides.
 * Icons8 - [We Can Do It](https://icons8.com/icon/1CbCOtKH87xx/we-can-do-it) icon by [Icons8](https://icons8.com)
 
-## Running this project locally
+## How it is built
 
-### Syncfusion
+* `src/reactapp` is the web app. It makes the presentation in the browser and runs on a Cloudflare Worker that only serves files. [Its README](src/reactapp/README.md) says how to run, deploy and set up sign-in.
+* `src/powerpointgenerator` holds the PowerPoint template that the web app uses, and the original .NET generator.
+* `src/webapi` and `src/winformapp` are the original server and desktop app. The web app no longer uses them.
 
-This project relies on the Syncfusion Essential Studio for the components required to generate PowerPoint presentations. If you wish to build and run this locally please ensure you are licensed appropriately. For more information see [Syncfusion](https://www.syncfusion.com/)
+The .NET code is kept to compare with [the original project](https://github.com/merill/idPowerToys). When its slides change there, port the change to `src/reactapp/src/deck`. The .NET generator uses [Syncfusion](https://www.syncfusion.com/), which needs its own licence.

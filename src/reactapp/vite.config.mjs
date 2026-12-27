@@ -1,25 +1,19 @@
-import fs from 'node:fs';
-import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
-export default defineConfig(({ mode }) => {
-    // aspnetcore-react.js writes the paths of the ASP.NET Core development certificate to .env.development.local.
-    const { SSL_CRT_FILE: cert, SSL_KEY_FILE: key } = loadEnv(mode, process.cwd(), 'SSL_');
-    const https = cert && key && fs.existsSync(cert) && fs.existsSync(key)
-        ? { cert: fs.readFileSync(cert), key: fs.readFileSync(key) }
-        : undefined;
-
-    return {
-        plugins: [react()],
-        server: {
-            port: 3000,
-            strictPort: true,
-            https,
-            proxy: { '/powerpoint': { target: 'http://localhost:5269', secure: false } },
-        },
-        // The Azure Static Web Apps workflows and reactapp.esproj publish "build".
-        build: { outDir: 'build' },
-        test: { environment: 'jsdom', setupFiles: './src/test-setup.js' },
-    };
+export default defineConfig({
+    plugins: [react()],
+    server: {
+        port: 3000,
+        strictPort: true,
+        // The PowerPoint template lives with the .NET version, in ../powerpointgenerator.
+        fs: { allow: ['.', '../powerpointgenerator/Assets'] },
+    },
+    build: {
+        // wrangler.jsonc and reactapp.esproj publish "build".
+        outDir: 'build',
+        // Everything in here has a hash in its name, so public/_headers lets browsers keep it.
+        assetsDir: 'static',
+    },
+    test: { environment: 'jsdom', setupFiles: './src/test-setup.js' },
 });

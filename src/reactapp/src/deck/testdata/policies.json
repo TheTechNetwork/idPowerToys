@@ -1,0 +1,92 @@
+{
+  "@odata.context": "https://graph.microsoft.com/beta/$metadata#policies/conditionalAccessPolicies",
+  "value": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001", "displayName": "Require MFA & compliant device <admins>", "createdDateTime": "2025-01-02T03:04:05Z", "modifiedDateTime": "2026-02-03T04:05:06.789Z", "state": "enabled",
+      "conditions": {
+        "userRiskLevels": ["high"], "signInRiskLevels": ["high", "medium", "low", "none"], "clientAppTypes": ["browser", "mobileAppsAndDesktopClients", "exchangeActiveSync", "other"], "servicePrincipalRiskLevels": [],
+        "platforms": {"includePlatforms": ["all"], "excludePlatforms": ["android", "iOS", "windows", "macOS", "linux", "windowsPhone"]},
+        "locations": {"includeLocations": ["All"], "excludeLocations": ["AllTrusted", "a0000000-0000-4000-8000-000000000001"]},
+        "devices": {"includeDeviceStates": [], "excludeDeviceStates": [], "deviceFilter": {"mode": "exclude", "rule": "device.isCompliant -eq True -and device.model -ne \"X & Y\""}},
+        "clientApplications": null,
+        "applications": {"includeApplications": ["00000003-0000-0ff1-ce00-000000000000", "b0000000-0000-4000-8000-000000000001", "Office365", "b0000000-0000-4000-8000-000000000404"], "excludeApplications": ["MicrosoftAdminPortals"], "includeUserActions": [], "includeAuthenticationContextClassReferences": [], "applicationFilter": {"mode": "exclude", "rule": "CustomSecurityAttribute.App_Tier -eq \"1\""}},
+        "users": {"includeUsers": ["c0000000-0000-4000-8000-000000000001", "c0000000-0000-4000-8000-000000000404"], "excludeUsers": ["GuestsOrExternalUsers"], "includeGroups": ["d0000000-0000-4000-8000-000000000001"], "excludeGroups": ["d0000000-0000-4000-8000-000000000002"], "includeRoles": ["62e90394-69f5-4237-9190-012177145e10"], "excludeRoles": ["f2ef992c-3afb-46b9-b7cf-a126ee74c451"],
+          "includeGuestsOrExternalUsers": {"guestOrExternalUserTypes": "internalGuest,b2bCollaborationGuest", "externalTenants": {"@odata.type": "#microsoft.graph.conditionalAccessEnumeratedExternalTenants", "membershipKind": "enumerated", "members": ["e0000000-0000-4000-8000-000000000001"]}},
+          "excludeGuestsOrExternalUsers": {"guestOrExternalUserTypes": "serviceProvider", "externalTenants": {"@odata.type": "#microsoft.graph.conditionalAccessAllExternalTenants", "membershipKind": "all"}}}
+      },
+      "grantControls": {"operator": "AND", "builtInControls": ["mfa", "compliantDevice"], "customAuthenticationFactors": [], "termsOfUse": ["f0000000-0000-4000-8000-000000000001"], "authenticationStrength": null},
+      "sessionControls": {"disableResilienceDefaults": true, "applicationEnforcedRestrictions": {"isEnabled": true}, "cloudAppSecurity": {"isEnabled": true, "cloudAppSecurityType": "monitorOnly"}, "signInFrequency": {"value": 1, "type": "hours", "authenticationType": "primaryAndSecondaryAuthentication", "frequencyInterval": "timeBased", "isEnabled": true}, "persistentBrowser": {"mode": "never", "isEnabled": true}, "continuousAccessEvaluation": {"mode": "strictEnforcement"}, "secureSignInSession": {"isEnabled": true}}
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000002", "displayName": "Block legacy authentication", "createdDateTime": "2025-05-06T07:08:09Z", "modifiedDateTime": null, "state": "enabled",
+      "conditions": {
+        "userRiskLevels": [], "signInRiskLevels": [], "clientAppTypes": ["all"], "servicePrincipalRiskLevels": [], "platforms": null, "locations": null, "devices": null, "clientApplications": null,
+        "applications": {"includeApplications": ["All"], "excludeApplications": [], "includeUserActions": [], "includeAuthenticationContextClassReferences": []},
+        "users": {"includeUsers": ["All"], "excludeUsers": [], "includeGroups": [], "excludeGroups": [], "includeRoles": [], "excludeRoles": [], "includeGuestsOrExternalUsers": null, "excludeGuestsOrExternalUsers": null}
+      },
+      "grantControls": {"operator": "OR", "builtInControls": ["block"], "customAuthenticationFactors": [], "termsOfUse": [], "authenticationStrength": null},
+      "sessionControls": null
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000003", "displayName": "Workload identities", "createdDateTime": null, "modifiedDateTime": null, "state": "disabled",
+      "conditions": {
+        "userRiskLevels": [], "signInRiskLevels": [], "clientAppTypes": ["all"], "servicePrincipalRiskLevels": ["high"], "platforms": null, "locations": {"includeLocations": ["All"], "excludeLocations": []}, "devices": null,
+        "clientApplications": {"includeServicePrincipals": ["ServicePrincipalsInMyTenant"], "excludeServicePrincipals": ["b0000000-0000-4000-8000-000000000001"]},
+        "applications": {"includeApplications": ["None"], "excludeApplications": [], "includeUserActions": [], "includeAuthenticationContextClassReferences": []},
+        "users": {"includeUsers": [], "excludeUsers": [], "includeGroups": [], "excludeGroups": [], "includeRoles": [], "excludeRoles": [], "includeGuestsOrExternalUsers": null, "excludeGuestsOrExternalUsers": null}
+      },
+      "grantControls": {"operator": "OR", "builtInControls": ["block"], "customAuthenticationFactors": [], "termsOfUse": [], "authenticationStrength": null},
+      "sessionControls": null
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000004", "displayName": "Office 365 only", "createdDateTime": "2025-05-06T07:08:09Z", "modifiedDateTime": "2025-06-06T07:08:09Z", "state": "enabledForReportingButNotEnforced",
+      "conditions": {
+        "userRiskLevels": [], "signInRiskLevels": [], "clientAppTypes": ["all"], "servicePrincipalRiskLevels": [], "platforms": null, "locations": null, "devices": null, "clientApplications": null,
+        "applications": {"includeApplications": ["Office365"], "excludeApplications": [], "includeUserActions": [], "includeAuthenticationContextClassReferences": []},
+        "users": {"includeUsers": ["All"], "excludeUsers": ["c0000000-0000-4000-8000-000000000001"], "includeGroups": [], "excludeGroups": [], "includeRoles": [], "excludeRoles": [], "includeGuestsOrExternalUsers": null, "excludeGuestsOrExternalUsers": null}
+      },
+      "grantControls": {"operator": "OR", "builtInControls": ["approvedApplication", "compliantApplication", "domainJoinedDevice", "passwordChange"], "customAuthenticationFactors": ["DuoMfa"], "termsOfUse": [], "authenticationStrength": {"id": "00000000-0000-0000-0000-000000000004", "displayName": "Phishing-resistant MFA"}},
+      "sessionControls": {"disableResilienceDefaults": null, "applicationEnforcedRestrictions": null, "cloudAppSecurity": {"isEnabled": true, "cloudAppSecurityType": "mcasConfigured"}, "signInFrequency": {"value": null, "type": null, "authenticationType": "primaryAndSecondaryAuthentication", "frequencyInterval": "everyTime", "isEnabled": true}, "persistentBrowser": {"mode": "always", "isEnabled": true}, "continuousAccessEvaluation": {"mode": "disabled"}, "secureSignInSession": null}
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000005", "displayName": "admin portals", "createdDateTime": "2025-05-06T07:08:09Z", "modifiedDateTime": "2025-06-06T07:08:09Z", "state": "enabled",
+      "conditions": {
+        "userRiskLevels": [], "signInRiskLevels": [], "clientAppTypes": ["all"], "servicePrincipalRiskLevels": [], "platforms": null, "locations": null, "devices": null, "clientApplications": null,
+        "applications": {"includeApplications": ["MicrosoftAdminPortals"], "excludeApplications": [], "includeUserActions": [], "includeAuthenticationContextClassReferences": []},
+        "users": {"includeUsers": ["None"], "excludeUsers": [], "includeGroups": [], "excludeGroups": [], "includeRoles": [], "excludeRoles": [], "includeGuestsOrExternalUsers": null, "excludeGuestsOrExternalUsers": null}
+      },
+      "grantControls": null,
+      "sessionControls": {"disableResilienceDefaults": false, "applicationEnforcedRestrictions": null, "cloudAppSecurity": {"isEnabled": true, "cloudAppSecurityType": "blockDownloads"}, "signInFrequency": {"value": 14, "type": "days", "authenticationType": "primaryAndSecondaryAuthentication", "frequencyInterval": "timeBased", "isEnabled": true}, "persistentBrowser": null, "continuousAccessEvaluation": null, "secureSignInSession": null}
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000006", "displayName": "Register security information", "createdDateTime": "2025-05-06T07:08:09Z", "modifiedDateTime": "2025-06-06T07:08:09Z", "state": "enabled",
+      "conditions": {
+        "userRiskLevels": [], "signInRiskLevels": [], "clientAppTypes": ["all"], "servicePrincipalRiskLevels": [], "platforms": null, "locations": null, "devices": null, "clientApplications": null,
+        "applications": {"includeApplications": [], "excludeApplications": [], "includeUserActions": ["urn:user:registersecurityinfo"], "includeAuthenticationContextClassReferences": []},
+        "users": {"includeUsers": ["All"], "excludeUsers": [], "includeGroups": [], "excludeGroups": [], "includeRoles": [], "excludeRoles": [], "includeGuestsOrExternalUsers": null, "excludeGuestsOrExternalUsers": null}
+      },
+      "grantControls": {"operator": "OR", "builtInControls": ["mfa"], "customAuthenticationFactors": [], "termsOfUse": [], "authenticationStrength": null},
+      "sessionControls": null
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000007", "displayName": "Join devices", "createdDateTime": "2025-05-06T07:08:09Z", "modifiedDateTime": "2025-06-06T07:08:09Z", "state": "enabled",
+      "conditions": {
+        "userRiskLevels": [], "signInRiskLevels": [], "clientAppTypes": ["all"], "servicePrincipalRiskLevels": [], "platforms": null, "locations": null, "devices": null, "clientApplications": null,
+        "applications": {"includeApplications": [], "excludeApplications": [], "includeUserActions": ["urn:user:registerdevice"], "includeAuthenticationContextClassReferences": []},
+        "users": {"includeUsers": ["All"], "excludeUsers": [], "includeGroups": [], "excludeGroups": [], "includeRoles": [], "excludeRoles": [], "includeGuestsOrExternalUsers": null, "excludeGuestsOrExternalUsers": null}
+      },
+      "grantControls": {"operator": "OR", "builtInControls": ["mfa"], "customAuthenticationFactors": [], "termsOfUse": [], "authenticationStrength": null},
+      "sessionControls": null
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000008", "displayName": "Åuthentication context — größe", "createdDateTime": "2025-05-06T07:08:09Z", "modifiedDateTime": "2025-06-06T07:08:09Z", "state": "enabled",
+      "conditions": {
+        "userRiskLevels": [], "signInRiskLevels": [], "clientAppTypes": ["all"], "servicePrincipalRiskLevels": [], "platforms": null, "locations": null, "devices": {"includeDeviceStates": [], "excludeDeviceStates": [], "deviceFilter": {"mode": "include", "rule": "device.trustType -eq \"ServerAD\""}}, "clientApplications": null,
+        "applications": {"includeApplications": [], "excludeApplications": [], "includeUserActions": [], "includeAuthenticationContextClassReferences": ["c1", "c9"]},
+        "users": {"includeUsers": ["All"], "excludeUsers": [], "includeGroups": [], "excludeGroups": [], "includeRoles": [], "excludeRoles": [], "includeGuestsOrExternalUsers": null, "excludeGuestsOrExternalUsers": null}
+      },
+      "grantControls": {"operator": "OR", "builtInControls": ["mfa"], "customAuthenticationFactors": [], "termsOfUse": [], "authenticationStrength": null},
+      "sessionControls": null
+    }
+  ]
+}

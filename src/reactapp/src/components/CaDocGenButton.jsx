@@ -4,7 +4,6 @@ import { CalendarMonthRegular, } from "@fluentui/react-icons";
 import { useMsal } from "@azure/msal-react";
 import { useState } from 'react';
 import { MessageBar, MessageBarActions, MessageBarBody, Spinner } from "@fluentui/react-components";
-import { apiConfig } from "../authConfig"
 import { getAccessToken } from "../auth"
 
 const useStyles = makeStyles({
@@ -15,88 +14,66 @@ const useStyles = makeStyles({
     },
 });
 
+const download = (bytes) => {
+    const type = "application/vnd.openxmlformats-officedocument.presentationml.presentation";
+    const url = URL.createObjectURL(new Blob([bytes], { type }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "Conditional Access Policy Documentation.pptx";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    // The browser needs the address a little longer, to start the download.
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+};
+
 export const CaDocGenButton = ({ isManual, caPolicyJson, maskOptions, groupSlidesByState}) => {
     const styles = useStyles();
     const { instance } = useMsal();
     const [showProgress, setShowProgress] = useState(false);
-    const [showErrorAlert, setShowErrorAlert] = useState(false);
+    const [errorMessage, setErrorMessage] = useState(null);
 
-    const dismissAlert = async (e) => {
-        setShowErrorAlert(false);
+    const dismissAlert = () => {
+        setErrorMessage(null);
     }
 
     const handleClick = async () => {
         setShowProgress(true);
-        setShowErrorAlert(false);
+        setErrorMessage(null);
 
-        if (maskOptions == null) { maskOptions = [""] }
-        if (groupSlidesByState == null) { groupSlidesByState = true; }
-
-        if (maskOptions == null) { maskOptions = [""] }
-        let policy = {
-            conditionalAccessPolicyJson: caPolicyJson,
-            isManual: isManual,
-            isMaskPolicy: maskOptions.includes("Policy name"),
-            isMaskGroup: maskOptions.includes("Group"),
-            isMaskUser: maskOptions.includes("User"),
-            isMaskApplication: maskOptions.includes("Application"),
-            isMaskTenant: maskOptions.includes("External tenant"),
-            isMaskTermsOfUse: maskOptions.includes("Terms of use"),
-            isMaskNamedLocation: maskOptions.includes("Named location"),
-            groupSlidesByState: groupSlidesByState
-        };
-
-        let token;
-        try {
-            token = await getAccessToken(instance);
-        } catch {
-            setShowErrorAlert(true);
-            setShowProgress(false);
-            return;
-        }
-        // Undefined means the browser is on its way to the sign-in page.
-        if (token === undefined) { return; }
-
+        const masked = maskOptions ?? [];
         const options = {
-            method: 'POST',
-            headers: {
-                'Content-type': 'application/json',
-                'X-PowerPointGeneration-Token': token
-            },
-            body: JSON.stringify(policy)
+            isMaskPolicy: masked.includes("Policy name"),
+            isMaskGroup: masked.includes("Group"),
+            isMaskUser: masked.includes("User"),
+            isMaskApplication: masked.includes("Application"),
+            isMaskTenant: masked.includes("External tenant"),
+            isMaskTermsOfUse: masked.includes("Terms of use"),
+            isMaskNamedLocation: masked.includes("Named location"),
+            groupSlidesByState: groupSlidesByState ?? true,
         };
 
-
-        fetch(apiConfig.powerPointEndPoint + '/powerpoint', options)
-            .then((response) => {
-                if (response.ok) {
-                    return response.blob();
+        try {
+            // The deck is made here in the browser. Its code and template are only loaded when they are needed.
+            const { DeckError, deckFromJson, deckFromTenant } = await import("../deck");
+            try {
+                if (isManual) {
+                    download(await deckFromJson(caPolicyJson, options));
+                } else {
+                    const token = await getAccessToken(instance);
+                    // Undefined means the browser is on its way to the sign-in page.
+                    if (token === undefined) { return; }
+                    download(await deckFromTenant(token, options));
                 }
-                return null;
-            })
-            .then((blob) => {
-                if (blob === null) {
-                    setShowErrorAlert(true);
-                }
-                else {
-                    // 2. Create blob link to download
-                    const url = window.URL.createObjectURL(new Blob([blob]));
-                    const link = document.createElement('a');
-                    link.href = url;
-                    link.setAttribute('download', `Conditional Access Policy Documentation.pptx`);
-                    // 3. Append to html page
-                    document.body.appendChild(link);
-                    // 4. Force download
-                    link.click();
-                    // 5. Clean up and remove the link
-                    link.parentNode.removeChild(link);
-                }
-                setShowProgress(false);
-            })
-            .catch((error) => {
-                setShowErrorAlert(true);
-                setShowProgress(false);
-            });
+            } catch (error) {
+                if (!(error instanceof DeckError)) { throw error; }
+                setErrorMessage(error.message);
+            }
+        } catch (error) {
+            console.error(error);
+            setErrorMessage("Sorry something went wrong. Please try again.");
+        }
+        setShowProgress(false);
     };
 
     return (
@@ -104,14 +81,15 @@ export const CaDocGenButton = ({ isManual, caPolicyJson, maskOptions, groupSlide
             <div className={styles.wrapper}>
                 <Button appearance="primary" icon={<CalendarMonthRegular />}
                     onClick={handleClick}
+                    disabled={showProgress}
                 >
                     Generate documentation
                 </Button> {showProgress && <Spinner label="Creating presentation..." size="small" />}
             </div>
-            {showErrorAlert &&
+            {errorMessage &&
                 <div style={{ display: "flex", flexDirection: "column", gap: "10px", marginTop: "20px" }}>
-                    <MessageBar intent="error">
-                        <MessageBarBody>Sorry something went wrong. Please try again.</MessageBarBody>
+                    <MessageBar intent="error" layout="multiline">
+                        <MessageBarBody>{errorMessage}</MessageBarBody>
                         <MessageBarActions>
                             <Button appearance="transparent" onClick={dismissAlert}>Dismiss</Button>
                         </MessageBarActions>
